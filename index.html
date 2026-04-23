@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Skills Test</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; margin:0; }
+    .container { width: 100%; height: 100vh; display: flex; justify-content: center; align-items: center; }
+    .login-box, .dashboard { width: 400px; padding: 20px; background: #589d6c; border: 1px solid #ffffff; border-radius: 5px; }
+    h2 { text-align: center; }
+    input { width: 100%; padding: 10px; margin: 5px 0; }
+    button { width: 100%; padding: 10px; margin-top: 10px; }
+    .error { color: red; font-size: 14px; margin-top: 5px; }
+    .success { color: green; }
+    .sidebar { float:left; width: 120px; background:#eee; height:100%; padding:10px; }
+    .sidebar ul { list-style:none; padding:0; }
+    .sidebar li { margin:10px 0; }
+    .main { margin-left:140px; }
+    .card { background:#fafafa; border:1px solid #ddd; padding:10px; margin:10px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Login Box -->
+    <div class="login-box" id="loginBox">
+      <h2>Login??</h2>
+      <input type="text" id="username" placeholder="Username">
+      <input type="password" id="password" placeholder="Password">
+      <label><input type="checkbox" id="stayLoggedIn"> Stay logged in</label>
+      <button onclick="login()">Login</button>
+      <button onclick="cancel()">Cancel</button>
+      <p id="errorMsg" class="error"></p>
+      <a href="#">Forgot username / password?</a>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard" style="display:none;">
+      <div class="sidebar">
+        <ul>
+          <li>Dashboard</li>
+          <li>Virtual Notebooks</li>
+          <li>Tasks</li>
+          <li>Profile</li>
+          <li>Logout</li>
+        </ul>
+      </div>
+      <div class="main">
+        <h2>Virtual Notebooks</h2>
+        <div class="card">Filipino - 9-Emerald 2025-2026 (Teacher: Mr. Marcus)</div>
+        <div class="card">English - 9-Emerald 2025-2026 (Teacher: Mr. Kyle)</div>
+        <div class="card">Math - 9-Emerald 2025-2026 (Teacher: Mr. Lance)</div>
+        <div class="card">Science - 9-Emerald 2025-2026 (Teacher: Mr. Kenzo)</div>
+        <div class="card">Social Studies - 9-Emerald 2025-2026 (Teacher: Mr. Michael and Mr Nick)</div>
+        <div class="card">Values Education - 9-Emerald 2025-2026 (Teacher: Mr. briel)</div>
+        <div class="card">ICT - 9-Emerald 2025-2026 (Teacher: Mr. Joaquin)</div>    
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const correctUsername = "student01";
+    const correctPassword = "mypassword123";
+    let attempts = 0;
+    const maxAttempts = 3;
+
+    function login() {
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+      const errorMsg = document.getElementById("errorMsg");
+
+      if (username === correctUsername && password === correctPassword) {
+        errorMsg.className = "success";
+        errorMsg.textContent = "Login successful! Loading dashboard...";
+        setTimeout(() => {
+          document.getElementById("loginBox").style.display = "none";
+          document.getElementById("dashboard").style.display = "block";
+        }, 1000);
+      } else {
+        attempts++;
+        if (attempts < maxAttempts) {
+          errorMsg.textContent = `Incorrect username and/or password. Attempt ${attempts} of ${maxAttempts}`;
+        } else {
+          errorMsg.textContent = "Account locked due to too many failed attempts.";
+          document.querySelector("#loginBox button").disabled = true;
+        }
+      }
+    }
+
+    function cancel() {
+      document.getElementById("username").value = "";
+      document.getElementById("password").value = "";
+      document.getElementById("errorMsg").textContent = "";
+    }
+  </script>
+</body>
+</html>
+
